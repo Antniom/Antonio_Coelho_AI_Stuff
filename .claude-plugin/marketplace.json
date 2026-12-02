@@ -15,7 +15,13 @@
       },
       "description": "Model parts, build assemblies, make drawings and run stress analysis in SolidWorks from a conversation, with an interactive studio for adjusting dimensions.",
       "category": "productivity",
-      "tags": ["cad", "solidworks", "engineering", "fea", "mcp"]
+      "tags": [
+        "cad",
+        "solidworks",
+        "engineering",
+        "fea",
+        "mcp"
+      ]
     },
     {
       "name": "inventor-mcp",
@@ -26,7 +32,25 @@
       },
       "description": "Model parts, assemblies and mechanisms in Autodesk Inventor 2026/2027 on Windows. It also learns your company's modeling, file-naming and drawing conventions over time.",
       "category": "productivity",
-      "tags": ["cad", "autodesk-inventor", "engineering", "ilogic", "mcp"]
+      "tags": [
+        "cad",
+        "autodesk-inventor",
+        "engineering",
+        "ilogic",
+        "mcp"
+      ]
+    },
+    {
+      "name": "escrita-academica",
+      "displayName": "Escrita Académica ULO",
+      "source": "./plugins/escrita-academica",
+      "description": "Academic writing for Universidade de Leiria e Oeste (ESTG) in Portuguese and English: rewrite, review, translate and draft reports and presentations with the ULO templates.",
+      "category": "productivity",
+      "tags": [
+        "writing",
+        "academic",
+        "portuguese"
+      ]
     }
   ]
 }
