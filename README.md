@@ -42,4 +42,4 @@ Add an entry to `.claude-plugin/marketplace.json`:
 }
 ```
 
-The entry `name` must match the `name` in the plugin's own `.claude-plugin/plugin.json`. Give `plugin.json` a `version`: the Claude desktop app does not list a plugin without one. Users only get an update when that string changes, so bump it with every release.
+The entry `name` must match the `name` in the plugin's own `.claude-plugin/plugin.json`. Give `plugin.json` a `version` and a `license` (with a LICENSE file): the Claude desktop app did not list a plugin without them. Users only get an update when that string changes, so bump it with every release.
