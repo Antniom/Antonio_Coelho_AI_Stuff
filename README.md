@@ -10,6 +10,7 @@ In Claude Code:
 /plugin marketplace add Antniom/Antonio_Coelho_AI_Stuff
 /plugin install solidcadworks@antonio-coelho-ai-stuff
 /plugin install inventor-mcp@antonio-coelho-ai-stuff
+/plugin install ti-nspire@antonio-coelho-ai-stuff
 ```
 
 ## Plugins
@@ -18,8 +19,9 @@ In Claude Code:
 |---|---|---|
 | `solidcadworks` | Model parts, build assemblies, make drawings and run stress analysis in SolidWorks, with an interactive studio for adjusting dimensions. | [Antniom/Solidworks-MCP](https://github.com/Antniom/Solidworks-MCP) |
 | `inventor-mcp` | Model parts, assemblies and mechanisms in Autodesk Inventor 2026/2027, and learn your company's modeling and drawing conventions. | [Antniom/Inventor-PluginV2](https://github.com/Antniom/Inventor-PluginV2) |
+| `ti-nspire` | Write Lua apps for TI-Nspire CX calculators from templates, and run, test and save them in the TI-Nspire CX Student Software. | [Antniom/TI-Nspire-MCP](https://github.com/Antniom/TI-Nspire-MCP) |
 
-Both need Windows and a local install of the CAD program. See each repository's README for requirements.
+The CAD plugins need Windows and a local install of the CAD program; `ti-nspire` needs Windows and the TI-Nspire CX Student Software for its tools (its Lua skill works anywhere). See each repository's README for requirements.
 
 ## Staying up to date
 

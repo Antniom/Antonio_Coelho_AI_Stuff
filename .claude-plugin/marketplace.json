@@ -51,6 +51,23 @@
         "academic",
         "portuguese"
       ]
+    },
+    {
+      "name": "ti-nspire",
+      "displayName": "TI-Nspire Lua",
+      "source": {
+        "source": "github",
+        "repo": "Antniom/TI-Nspire-MCP"
+      },
+      "description": "Write Lua apps for TI-Nspire CX calculators from proven templates, and on Windows let Claude run, test and save them in the TI-Nspire CX Student Software.",
+      "category": "productivity",
+      "tags": [
+        "ti-nspire",
+        "lua",
+        "calculator",
+        "education",
+        "mcp"
+      ]
     }
   ]
 }
