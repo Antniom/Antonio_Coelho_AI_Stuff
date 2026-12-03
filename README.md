@@ -42,4 +42,4 @@ Add an entry to `.claude-plugin/marketplace.json`:
 }
 ```
 
-The entry `name` must match the `name` in the plugin's own `.claude-plugin/plugin.json`. Leave `version` out of `plugin.json` so every push reaches users; with a `version` set, users only get an update when that string changes.
+The entry `name` must match the `name` in the plugin's own `.claude-plugin/plugin.json`. Give `plugin.json` a `version`: the Claude desktop app does not list a plugin without one. Users only get an update when that string changes, so bump it with every release.
