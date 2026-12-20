@@ -1,7 +1,7 @@
 {
   "name": "moodle",
   "displayName": "Moodle",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Read your Moodle courses, deadlines, assignments, grades and course files, and download course PDFs, from any Moodle site (e.g. ead.ulo.pt) with your own mobile web service token.",
   "author": {
     "name": "António Coelho",
@@ -10,7 +10,14 @@
   "homepage": "https://github.com/Antniom/Antonio_Coelho_AI_Stuff",
   "repository": "https://github.com/Antniom/Antonio_Coelho_AI_Stuff",
   "license": "MIT",
-  "keywords": ["moodle", "university", "lms", "courses", "deadlines", "mcp"],
+  "keywords": [
+    "moodle",
+    "university",
+    "lms",
+    "courses",
+    "deadlines",
+    "mcp"
+  ],
   "userConfig": {
     "site": {
       "type": "string",
@@ -27,10 +34,9 @@
       "required": true
     },
     "download_dir": {
-      "type": "string",
+      "type": "directory",
       "title": "Download folder",
-      "description": "Where downloaded course files are saved. Empty = Downloads/Moodle in your home folder.",
-      "default": ""
+      "description": "Folder where downloaded course files are saved. Leave empty for Downloads/Moodle in your home folder."
     }
   }
 }
