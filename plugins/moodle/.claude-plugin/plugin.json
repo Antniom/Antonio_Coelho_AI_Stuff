@@ -1,0 +1,36 @@
+{
+  "name": "moodle",
+  "displayName": "Moodle",
+  "version": "1.0.0",
+  "description": "Read your Moodle courses, deadlines, assignments, grades and course files, and download course PDFs, from any Moodle site (e.g. ead.ulo.pt) with your own mobile web service token.",
+  "author": {
+    "name": "António Coelho",
+    "url": "https://github.com/Antniom"
+  },
+  "homepage": "https://github.com/Antniom/Antonio_Coelho_AI_Stuff",
+  "repository": "https://github.com/Antniom/Antonio_Coelho_AI_Stuff",
+  "license": "MIT",
+  "keywords": ["moodle", "university", "lms", "courses", "deadlines", "mcp"],
+  "userConfig": {
+    "site": {
+      "type": "string",
+      "title": "Moodle site",
+      "description": "Address of your Moodle, e.g. ead.ulo.pt (ULO / IPLeiria). A host name is enough; yearly paths such as /2026-27 are found automatically.",
+      "default": "ead.ulo.pt",
+      "required": true
+    },
+    "token": {
+      "type": "string",
+      "title": "Moodle token",
+      "description": "Your Moodle mobile web service token. In Moodle: user menu > Preferences > Security keys, copy the key for 'Moodle mobile web service' (open the Moodle app once if it is not listed).",
+      "sensitive": true,
+      "required": true
+    },
+    "download_dir": {
+      "type": "string",
+      "title": "Download folder",
+      "description": "Where downloaded course files are saved. Empty = Downloads/Moodle in your home folder.",
+      "default": ""
+    }
+  }
+}

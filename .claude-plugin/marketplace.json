@@ -51,6 +51,19 @@
         "education",
         "mcp"
       ]
+    },
+    {
+      "name": "moodle",
+      "displayName": "Moodle",
+      "source": "./plugins/moodle",
+      "description": "Read your Moodle courses, deadlines, assignments, grades and course files from any Moodle site (e.g. ead.ulo.pt), with your own token.",
+      "category": "productivity",
+      "tags": [
+        "moodle",
+        "university",
+        "education",
+        "mcp"
+      ]
     }
   ]
 }
