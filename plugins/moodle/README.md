@@ -17,6 +17,10 @@ When you enable the plugin, Claude Code asks for:
 | **Moodle token** | Your personal mobile web service token (stored in Claude Code's credential store, not in settings). |
 | **Download folder** | Optional. Defaults to `Downloads/Moodle` in your home folder. |
 
+### In Cowork
+
+Cowork doesn't show plugin settings. Install the plugin from Cowork's own plugin menu instead: add the marketplace `Antniom/Antonio_Coelho_AI_Stuff` there. Plugins installed with `/plugin` in Claude Code don't appear in Cowork. Then ask Claude to "set up Moodle". The `moodle_setup` tool opens a small window on your computer where you enter the site and token, and a Browse button for the download folder. The token is saved encrypted for your Windows user in `%APPDATA%\moodle-mcp\config.json` and is never typed into the chat. This also works in Claude Code, as an alternative to the settings.
+
 ### Getting your token
 
 1. Sign in to your Moodle in a browser.
@@ -29,6 +33,7 @@ Treat the token like a password: anyone with it can act as you in Moodle. You ca
 
 | Tool | What it does |
 |---|---|
+| `moodle_setup` | Opens a window to enter or change the site and token |
 | `moodle_site_info` | Checks the connection and shows who you are signed in as |
 | `moodle_list_courses` | Your courses and their IDs |
 | `moodle_upcoming_events` | Upcoming deadlines and calendar events |
@@ -46,7 +51,7 @@ Treat the token like a password: anyone with it can act as you in Moodle. You ca
 
 ## Troubleshooting
 
-- **`invalidtoken`**: the token was reset or mistyped. Get a new one and update it in the plugin's settings, then reconnect with `/mcp`.
+- **`invalidtoken`**: the token was reset or mistyped. Get a new one and enter it with `moodle_setup` (or in the plugin's settings, then reconnect with `/mcp`).
 - **Redirect error**: the site moved (e.g. a new academic-year path). Reconnect with `/mcp` to re-detect it.
 - **Server fails to connect**: Python was not found. Install it from python.org with "Add python.exe to PATH" ticked.
 

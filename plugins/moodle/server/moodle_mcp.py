@@ -5,6 +5,7 @@ Talks to any Moodle site through the Moodle mobile web service REST API.
 The site and token come from the plugin's settings, passed in as
 MOODLE_SITE and MOODLE_TOKEN. Nothing but JSON-RPC is written to stdout.
 """
+import base64
 import datetime
 import html
 import io
@@ -24,12 +25,88 @@ WS_PATH = "/webservice/rest/server.php"
 
 # ---------------------------------------------------------------- config
 
-def _setting(name):
+def _env(name):
     value = (os.environ.get(name) or "").strip()
     # An unset plugin option can arrive as the literal placeholder.
     if not value or value.startswith("${"):
         return ""
     return value
+
+
+# Saved settings, for apps that do not pass plugin settings to the server
+# (Cowork). Written by the moodle_setup tool; the token is encrypted with
+# Windows DPAPI, so only this Windows user can read it.
+
+def _config_path():
+    if os.name == "nt":
+        root = os.environ.get("APPDATA") or os.path.expanduser("~")
+    else:
+        root = os.environ.get("XDG_CONFIG_HOME") or os.path.join(os.path.expanduser("~"), ".config")
+    return os.path.join(root, "moodle-mcp", "config.json")
+
+
+def _dpapi(data, protect):
+    import ctypes
+    from ctypes import wintypes
+
+    class BLOB(ctypes.Structure):
+        _fields_ = [("cbData", wintypes.DWORD), ("pbData", ctypes.POINTER(ctypes.c_char))]
+
+    buf = ctypes.create_string_buffer(data, len(data))
+    blob_in = BLOB(len(data), ctypes.cast(buf, ctypes.POINTER(ctypes.c_char)))
+    blob_out = BLOB()
+    fn = ctypes.windll.crypt32.CryptProtectData if protect else ctypes.windll.crypt32.CryptUnprotectData
+    if not fn(ctypes.byref(blob_in), None, None, None, None, 0x1, ctypes.byref(blob_out)):
+        raise OSError("Windows could not encrypt/decrypt the saved token.")
+    try:
+        return ctypes.string_at(blob_out.pbData, blob_out.cbData)
+    finally:
+        ctypes.windll.kernel32.LocalFree(blob_out.pbData)
+
+
+def _load_saved():
+    try:
+        with open(_config_path(), encoding="utf-8") as fh:
+            cfg = json.load(fh)
+    except (OSError, ValueError):
+        return {}
+    token = ""
+    try:
+        if cfg.get("token_dpapi"):
+            token = _dpapi(base64.b64decode(cfg["token_dpapi"]), False).decode("utf-8")
+        else:
+            token = cfg.get("token", "")
+    except Exception:
+        token = ""
+    return {"site": cfg.get("site", ""), "token": token, "download_dir": cfg.get("download_dir", "")}
+
+
+def _save(site, token, download_dir=""):
+    cfg = {"site": site, "download_dir": download_dir}
+    if os.name == "nt":
+        cfg["token_dpapi"] = base64.b64encode(_dpapi(token.encode("utf-8"), True)).decode("ascii")
+    else:
+        cfg["token"] = token
+    path = _config_path()
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8") as fh:
+        json.dump(cfg, fh, indent=1)
+    if os.name != "nt":
+        os.chmod(path, 0o600)
+    return path
+
+
+def _settings():
+    """Plugin settings win when a token is set there; otherwise the saved file."""
+    env = {"site": _env("MOODLE_SITE"), "token": _env("MOODLE_TOKEN"), "download_dir": _env("MOODLE_DOWNLOAD_DIR")}
+    if env["token"]:
+        return env
+    saved = _load_saved()
+    return {
+        "site": saved.get("site") or env["site"],
+        "token": saved.get("token", ""),
+        "download_dir": saved.get("download_dir") or env["download_dir"],
+    }
 
 
 class ConfigError(Exception):
@@ -43,8 +120,8 @@ class MoodleError(Exception):
 def _normalise_site(raw):
     if not raw:
         raise ConfigError(
-            "No Moodle site is set. Set 'Moodle site' in this plugin's settings "
-            "(for example ead.ulo.pt), then reconnect the server with /mcp."
+            "No Moodle site is set. Call the moodle_setup tool to enter it "
+            "(for example ead.ulo.pt)."
         )
     if "://" not in raw:
         raw = "https://" + raw
@@ -91,13 +168,15 @@ class Moodle:
     def _ensure(self):
         if self._base:
             return
-        site = _normalise_site(_setting("MOODLE_SITE"))
-        token = _setting("MOODLE_TOKEN")
+        cfg = _settings()
+        site = _normalise_site(cfg["site"])
+        token = cfg["token"]
         if not token:
             raise ConfigError(
-                "No Moodle token is set. Set 'Moodle token' in this plugin's settings "
-                "(in Moodle: user menu > Preferences > Security keys, the "
-                "'Moodle mobile web service' key), then reconnect the server with /mcp."
+                "No Moodle token is set. Call the moodle_setup tool: it opens a window on this "
+                "computer to enter the site and token (in Moodle: user menu > Preferences > "
+                "Security keys, the 'Moodle mobile web service' key). In Claude Code you can "
+                "instead fill in 'Moodle token' in the plugin's settings."
             )
         self.site = site
         self.host = urllib.parse.urlsplit(site).hostname
@@ -167,8 +246,8 @@ class Moodle:
             code = result.get("errorcode", "")
             msg = self._scrub(str(result.get("message", "")))
             if code == "invalidtoken":
-                msg = msg.rstrip(".") + "." + (" Create a new token (Moodle: Preferences > Security keys), "
-                        "update it in this plugin's settings and reconnect with /mcp.")
+                msg = msg.rstrip(".") + "." + (" Create a new token (Moodle: Preferences > Security keys) "
+                        "and enter it with the moodle_setup tool.")
             raise MoodleError(f"Moodle error {code}: {msg}")
         return result
 
@@ -345,7 +424,7 @@ def t_course_contents(args):
 
 
 def _download_dir():
-    d = _setting("MOODLE_DOWNLOAD_DIR")
+    d = _settings()["download_dir"]
     return os.path.expanduser(d) if d else os.path.join(os.path.expanduser("~"), "Downloads", "Moodle")
 
 
@@ -411,8 +490,100 @@ def t_call(args):
     return M.call(args["function"], params)
 
 
+SETUP_SCRIPT = os.path.abspath(__file__)
+
+
+def t_setup(args):
+    """Open a small window on this computer to enter the site and token."""
+    import subprocess
+    current = _settings()
+    proc = subprocess.run(
+        [sys.executable, SETUP_SCRIPT, "--setup-dialog", current.get("site") or "ead.ulo.pt",
+         current.get("download_dir") or ""],
+        capture_output=True, text=True, encoding="utf-8", timeout=900,
+        stdin=subprocess.DEVNULL,
+    )
+    out = (proc.stdout or "").strip()
+    if proc.returncode != 0 or not out:
+        err = (proc.stderr or "").strip().splitlines()
+        return {"error": "The setup window could not be opened" + (f": {err[-1]}" if err else ".")}
+    result = json.loads(out)
+    if result.get("cancelled"):
+        return {"status": "cancelled", "note": "Nothing was changed."}
+    M._base = None
+    M.token = None
+    try:
+        info = t_site_info({})
+    except (ConfigError, MoodleError) as exc:
+        return {"status": "saved, but the check failed", "error": str(exc)}
+    return {"status": "saved and connected", "saved_to": result.get("path"),
+            "site": info.get("siteurl"), "user": info.get("fullname")}
+
+
+def _setup_dialog(site_default, dir_default):
+    import tkinter as tk
+    from tkinter import filedialog, ttk
+
+    result = {"cancelled": True}
+    root = tk.Tk()
+    root.title("Moodle plugin setup")
+    root.attributes("-topmost", True)
+    root.resizable(False, False)
+    frm = ttk.Frame(root, padding=14)
+    frm.grid()
+    site_v = tk.StringVar(value=site_default)
+    token_v = tk.StringVar()
+    dir_v = tk.StringVar(value=dir_default)
+    ttk.Label(frm, text="Moodle site (e.g. ead.ulo.pt)").grid(row=0, column=0, sticky="w")
+    ttk.Entry(frm, textvariable=site_v, width=48).grid(row=1, column=0, columnspan=2, sticky="we")
+    ttk.Label(frm, text="Token: Moodle > Preferences > Security keys > Moodle mobile web service").grid(
+        row=2, column=0, columnspan=2, sticky="w", pady=(10, 0))
+    tok = ttk.Entry(frm, textvariable=token_v, width=48, show="•")
+    tok.grid(row=3, column=0, columnspan=2, sticky="we")
+    ttk.Label(frm, text="Download folder (empty = Downloads\\Moodle)").grid(
+        row=4, column=0, columnspan=2, sticky="w", pady=(10, 0))
+    ttk.Entry(frm, textvariable=dir_v, width=38).grid(row=5, column=0, sticky="we")
+
+    def browse():
+        d = filedialog.askdirectory(parent=root, initialdir=dir_v.get() or os.path.expanduser("~"))
+        if d:
+            dir_v.set(os.path.normpath(d))
+
+    ttk.Button(frm, text="Browse…", command=browse).grid(row=5, column=1, padx=(6, 0))
+    msg = ttk.Label(frm, text="", foreground="#b00020")
+    msg.grid(row=6, column=0, columnspan=2, sticky="w", pady=(8, 0))
+
+    def save():
+        site, token = site_v.get().strip(), token_v.get().strip()
+        if not site or not token:
+            msg.config(text="Enter both the site and the token.")
+            return
+        try:
+            site = _normalise_site(site)
+        except ConfigError as exc:
+            msg.config(text=str(exc))
+            return
+        result.clear()
+        result["path"] = _save(site, token, dir_v.get().strip())
+        root.destroy()
+
+    btns = ttk.Frame(frm)
+    btns.grid(row=7, column=0, columnspan=2, sticky="e", pady=(10, 0))
+    ttk.Button(btns, text="Cancel", command=root.destroy).grid(row=0, column=0, padx=(0, 6))
+    ttk.Button(btns, text="Save", command=save).grid(row=0, column=1)
+    root.bind("<Return>", lambda e: save())
+    tok.focus_set()
+    root.after(200, lambda: (root.lift(), root.focus_force()))
+    root.mainloop()
+    print(json.dumps(result))
+
+
 RO = {"readOnlyHint": True, "openWorldHint": True}
 TOOLS = [
+    ("moodle_setup", t_setup,
+     "Connect or reconnect Moodle: opens a window on the user's computer to enter the Moodle site and "
+     "token (never ask for the token in chat). Use when other tools say no token is set, or on invalidtoken.",
+     {}, [], {"readOnlyHint": False, "destructiveHint": False, "openWorldHint": True}),
     ("moodle_site_info", t_site_info,
      "Check the Moodle connection: site name, address, Moodle release and the signed-in user.",
      {}, [], RO),
@@ -527,4 +698,7 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    if len(sys.argv) > 1 and sys.argv[1] == "--setup-dialog":
+        _setup_dialog(*(sys.argv[2:4] + ["", ""])[:2])
+    else:
+        main()
