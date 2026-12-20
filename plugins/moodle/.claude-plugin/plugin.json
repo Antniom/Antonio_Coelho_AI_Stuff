@@ -1,7 +1,7 @@
 {
   "name": "moodle",
   "displayName": "Moodle",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "Read your Moodle courses, deadlines, assignments, grades and course files, and download course PDFs, from any Moodle site (e.g. ead.ulo.pt) with your own token. Works in Claude Code and Cowork.",
   "author": {
     "name": "António Coelho",

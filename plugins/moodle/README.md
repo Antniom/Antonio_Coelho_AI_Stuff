@@ -2,18 +2,27 @@
 
 Lets Claude read your Moodle: enrolled courses, upcoming deadlines, assignments and submission status, course contents and grades. It can also download course files such as PDFs. It works with any Moodle site that has the mobile app enabled, for example `ead.ulo.pt` (Universidade de Leiria e Oeste).
 
-## Install
+## Which one to install
+
+| Where you use Claude | Install |
+|---|---|
+| **Chat and Cowork** (Claude desktop app) | The **Desktop extension**: download [moodle.mcpb](https://github.com/Antniom/Antonio_Coelho_AI_Stuff/releases/download/moodle-v1.2.0/moodle.mcpb) and double-click it, or add it in Settings › Extensions. It has a settings screen with the site, a hidden token field and a Browse button for the download folder. |
+| **Claude Code** | The **plugin** from this marketplace (below). |
+
+In Cowork, use either the extension or the plugin, not both, or every tool shows up twice.
+
+## Install the plugin
 
 ```
 /plugin marketplace add Antniom/Antonio_Coelho_AI_Stuff
 /plugin install moodle@antonio-coelho-ai-stuff
 ```
 
-In **Cowork**, install it from Cowork's plugin menu instead: add the marketplace `Antniom/Antonio_Coelho_AI_Stuff` there. Plugins installed with `/plugin` in Claude Code don't show up in Cowork.
+To use the plugin in **Cowork** instead of the extension, install it from Cowork's plugin menu: add the marketplace `Antniom/Antonio_Coelho_AI_Stuff` there. Plugins installed with `/plugin` in Claude Code don't show up in Cowork.
 
 ### Connecting your Moodle
 
-Ask Claude to **"set up Moodle"**. The `moodle_setup` tool opens a small window on your computer with these fields:
+With the plugin, ask Claude to **"set up Moodle"**. (The Desktop extension uses its settings screen instead.) The `moodle_setup` tool opens a small window on your computer with these fields:
 
 | Field | What to enter |
 |---|---|
@@ -45,6 +54,10 @@ Treat the token like a password: anyone with it can act as you in Moodle. You ca
 | `moodle_download_file` | Downloads a course file by name and returns its local path |
 | `moodle_grades` | Your grade items for a course |
 | `moodle_call_function` | Any other mobile web service function (Claude asks before anything that changes data) |
+
+## Building the Desktop extension
+
+`desktop-extension\build.cmd` copies the shared server code next to `manifest.json` and packs `moodle.mcpb` with the [MCPB CLI](https://github.com/modelcontextprotocol/mcpb) (needs Node.js). Bump `version` in `manifest.json` and attach the new file to a GitHub release.
 
 ## Requirements
 

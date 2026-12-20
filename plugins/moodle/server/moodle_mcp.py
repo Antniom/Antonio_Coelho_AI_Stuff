@@ -101,12 +101,14 @@ def _settings():
     """Environment variables win when a token is set there; otherwise the saved file."""
     env = {"site": _env("MOODLE_SITE"), "token": _env("MOODLE_TOKEN"), "download_dir": _env("MOODLE_DOWNLOAD_DIR")}
     if env["token"]:
+        env["source"] = "env"
         return env
     saved = _load_saved()
     return {
         "site": saved.get("site") or env["site"],
         "token": saved.get("token", ""),
         "download_dir": saved.get("download_dir") or env["download_dir"],
+        "source": "saved",
     }
 
 
@@ -246,8 +248,9 @@ class Moodle:
             code = result.get("errorcode", "")
             msg = self._scrub(str(result.get("message", "")))
             if code == "invalidtoken":
-                msg = msg.rstrip(".") + "." + (" Create a new token (Moodle: Preferences > Security keys) "
-                        "and enter it with the moodle_setup tool.")
+                where = ("update it in the Moodle extension's settings (Settings > Extensions)"
+                         if _settings().get("source") == "env" else "enter it with the moodle_setup tool")
+                msg = msg.rstrip(".") + f". Create a new token (Moodle: Preferences > Security keys) and {where}."
             raise MoodleError(f"Moodle error {code}: {msg}")
         return result
 

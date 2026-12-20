@@ -19,7 +19,7 @@ In Claude Code:
 |---|---|---|
 | `solidcadworks` | Model parts, build assemblies, make drawings and run stress analysis in SolidWorks, with an interactive studio for adjusting dimensions. | [Antniom/Solidworks-MCP](https://github.com/Antniom/Solidworks-MCP) |
 | `ti-nspire` | NSpire Studio: make TI-Nspire CX Lua apps with a built-in emulator (no TI software needed), test them, and put them on your calculator over USB. | [Antniom/TI-Nspire-MCP](https://github.com/Antniom/TI-Nspire-MCP) |
-| `moodle` | Read your Moodle courses, deadlines, assignments, grades and course files from any Moodle site (e.g. `ead.ulo.pt`). Asks for your site and your own token when enabled. | [plugins/moodle](plugins/moodle) |
+| `moodle` | Read your Moodle courses, deadlines, assignments, grades and course files from any Moodle site (e.g. `ead.ulo.pt`). Works in Claude Code and Cowork. For Chat, also available as a [Desktop extension](https://github.com/Antniom/Antonio_Coelho_AI_Stuff/releases/download/moodle-v1.2.0/moodle.mcpb). | [plugins/moodle](plugins/moodle) |
 
 The CAD plugins need Windows and a local install of the CAD program; `ti-nspire` needs Windows for its tools and nothing else: the emulator ships inside the plugin (its Lua skill works anywhere). See each repository's README for requirements.
 

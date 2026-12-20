@@ -1,0 +1,71 @@
+{
+  "manifest_version": "0.3",
+  "name": "moodle",
+  "display_name": "Moodle",
+  "version": "1.2.0",
+  "description": "Read your Moodle courses, deadlines, assignments, grades and course files from any Moodle site (e.g. ead.ulo.pt).",
+  "long_description": "Connects Claude to your Moodle through the Moodle mobile web service, using your own token. Lists courses, upcoming deadlines, assignments and submission status, course contents and grades, and downloads course files such as PDFs. Get the token in Moodle: user menu > Preferences > Security keys > Moodle mobile web service. Needs Python 3.8 or newer.",
+  "author": { "name": "António Coelho", "url": "https://github.com/Antniom" },
+  "homepage": "https://github.com/Antniom/Antonio_Coelho_AI_Stuff/tree/main/plugins/moodle",
+  "repository": { "type": "git", "url": "https://github.com/Antniom/Antonio_Coelho_AI_Stuff" },
+  "license": "MIT",
+  "keywords": ["moodle", "university", "lms", "courses", "deadlines"],
+  "server": {
+    "type": "python",
+    "entry_point": "server/moodle_mcp.py",
+    "mcp_config": {
+      "command": "python",
+      "args": ["${__dirname}/server/moodle_mcp.py"],
+      "env": {
+        "MOODLE_SITE": "${user_config.site}",
+        "MOODLE_TOKEN": "${user_config.token}",
+        "MOODLE_DOWNLOAD_DIR": "${user_config.download_dir}",
+        "PYTHONUNBUFFERED": "1",
+        "PYTHONIOENCODING": "utf-8"
+      },
+      "platform_overrides": {
+        "darwin": { "command": "python3" },
+        "linux": { "command": "python3" }
+      }
+    }
+  },
+  "tools": [
+    { "name": "moodle_setup", "description": "Open a window to enter or change the Moodle site and token" },
+    { "name": "moodle_site_info", "description": "Check the connection and the signed-in user" },
+    { "name": "moodle_list_courses", "description": "Enrolled courses and their IDs" },
+    { "name": "moodle_upcoming_events", "description": "Upcoming deadlines and calendar events" },
+    { "name": "moodle_assignments", "description": "Assignments with due dates and descriptions" },
+    { "name": "moodle_submission_status", "description": "Submission and grading status for one assignment" },
+    { "name": "moodle_course_contents", "description": "Sections, activities and files of a course" },
+    { "name": "moodle_download_file", "description": "Download a course file and return its local path" },
+    { "name": "moodle_grades", "description": "Grade items for a course" },
+    { "name": "moodle_call_function", "description": "Call any other Moodle mobile web service function" }
+  ],
+  "user_config": {
+    "site": {
+      "type": "string",
+      "title": "Moodle site",
+      "description": "Address of your Moodle, e.g. ead.ulo.pt. Yearly paths such as /2026-27 are found automatically.",
+      "default": "ead.ulo.pt",
+      "required": true
+    },
+    "token": {
+      "type": "string",
+      "title": "Moodle token",
+      "description": "Moodle: user menu > Preferences > Security keys > key for 'Moodle mobile web service'.",
+      "sensitive": true,
+      "required": true
+    },
+    "download_dir": {
+      "type": "directory",
+      "title": "Download folder",
+      "description": "Where downloaded course files are saved. Empty = Downloads/Moodle.",
+      "required": false
+    }
+  },
+  "compatibility": {
+    "claude_desktop": ">=0.10.0",
+    "platforms": ["win32", "darwin", "linux"],
+    "runtimes": { "python": ">=3.8" }
+  }
+}
