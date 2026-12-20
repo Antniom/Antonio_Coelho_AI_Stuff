@@ -1,8 +1,8 @@
 {
   "name": "moodle",
   "displayName": "Moodle",
-  "version": "1.1.0",
-  "description": "Read your Moodle courses, deadlines, assignments, grades and course files, and download course PDFs, from any Moodle site (e.g. ead.ulo.pt) with your own mobile web service token.",
+  "version": "1.2.0",
+  "description": "Read your Moodle courses, deadlines, assignments, grades and course files, and download course PDFs, from any Moodle site (e.g. ead.ulo.pt) with your own token. Works in Claude Code and Cowork.",
   "author": {
     "name": "António Coelho",
     "url": "https://github.com/Antniom"
@@ -17,26 +17,5 @@
     "courses",
     "deadlines",
     "mcp"
-  ],
-  "userConfig": {
-    "site": {
-      "type": "string",
-      "title": "Moodle site",
-      "description": "Address of your Moodle, e.g. ead.ulo.pt (ULO / IPLeiria). A host name is enough; yearly paths such as /2026-27 are found automatically.",
-      "default": "ead.ulo.pt"
-    },
-    "token": {
-      "type": "string",
-      "title": "Moodle token",
-      "description": "Your Moodle mobile web service token. In Moodle: user menu > Preferences > Security keys, copy the key for 'Moodle mobile web service' (open the Moodle app once if it is not listed). Optional here: you can also enter it later through the moodle_setup tool (needed in Cowork, which does not show these settings).",
-      "sensitive": true,
-      "default": ""
-    },
-    "download_dir": {
-      "type": "directory",
-      "title": "Download folder",
-      "description": "Folder where downloaded course files are saved. Leave empty for Downloads/Moodle in your home folder.",
-      "default": ""
-    }
-  }
+  ]
 }

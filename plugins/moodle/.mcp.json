@@ -2,11 +2,12 @@
   "mcpServers": {
     "moodle": {
       "command": "cmd",
-      "args": ["/d", "/c", "${CLAUDE_PLUGIN_ROOT}/scripts/start-server.cmd"],
+      "args": [
+        "/d",
+        "/c",
+        "${CLAUDE_PLUGIN_ROOT}/scripts/start-server.cmd"
+      ],
       "env": {
-        "MOODLE_SITE": "${user_config.site}",
-        "MOODLE_TOKEN": "${user_config.token}",
-        "MOODLE_DOWNLOAD_DIR": "${user_config.download_dir}",
         "PYTHONUNBUFFERED": "1",
         "PYTHONIOENCODING": "utf-8"
       }

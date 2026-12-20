@@ -2,8 +2,9 @@
 """Moodle MCP server (stdio, standard library only).
 
 Talks to any Moodle site through the Moodle mobile web service REST API.
-The site and token come from the plugin's settings, passed in as
-MOODLE_SITE and MOODLE_TOKEN. Nothing but JSON-RPC is written to stdout.
+The site and token are entered once with the moodle_setup tool (a local window)
+and saved per user; MOODLE_SITE and MOODLE_TOKEN environment variables override.
+Nothing but JSON-RPC is written to stdout.
 """
 import base64
 import datetime
@@ -33,9 +34,9 @@ def _env(name):
     return value
 
 
-# Saved settings, for apps that do not pass plugin settings to the server
-# (Cowork). Written by the moodle_setup tool; the token is encrypted with
-# Windows DPAPI, so only this Windows user can read it.
+# Saved settings, written by the moodle_setup tool. The token is encrypted
+# with Windows DPAPI, so only this Windows user can read it. MOODLE_SITE /
+# MOODLE_TOKEN / MOODLE_DOWNLOAD_DIR environment variables override it.
 
 def _config_path():
     if os.name == "nt":
@@ -97,7 +98,7 @@ def _save(site, token, download_dir=""):
 
 
 def _settings():
-    """Plugin settings win when a token is set there; otherwise the saved file."""
+    """Environment variables win when a token is set there; otherwise the saved file."""
     env = {"site": _env("MOODLE_SITE"), "token": _env("MOODLE_TOKEN"), "download_dir": _env("MOODLE_DOWNLOAD_DIR")}
     if env["token"]:
         return env
@@ -153,7 +154,7 @@ class _NoRedirect(urllib.request.HTTPRedirectHandler):
     def redirect_request(self, *args):
         raise MoodleError(
             "The site answered with a redirect on an authenticated request. "
-            "Its address may have changed; reconnect the server with /mcp to re-detect it."
+            "Its address may have changed; restart the app (or /mcp reconnect in Claude Code) to re-detect it."
         )
 
 
@@ -175,8 +176,7 @@ class Moodle:
             raise ConfigError(
                 "No Moodle token is set. Call the moodle_setup tool: it opens a window on this "
                 "computer to enter the site and token (in Moodle: user menu > Preferences > "
-                "Security keys, the 'Moodle mobile web service' key). In Claude Code you can "
-                "instead fill in 'Moodle token' in the plugin's settings."
+                "Security keys, the 'Moodle mobile web service' key)."
             )
         self.site = site
         self.host = urllib.parse.urlsplit(site).hostname
