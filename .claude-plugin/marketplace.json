@@ -64,6 +64,20 @@
         "education",
         "mcp"
       ]
+    },
+    {
+      "name": "mef",
+      "displayName": "MEF ESTG",
+      "source": "./plugins/mef",
+      "description": "Let Claude see and edit the exercise open in the MEF ESTG page (finite elements: trusses, beams, frames and springs) while you watch.",
+      "category": "productivity",
+      "tags": [
+        "finite-elements",
+        "structures",
+        "engineering",
+        "education",
+        "mcp"
+      ]
     }
   ]
 }

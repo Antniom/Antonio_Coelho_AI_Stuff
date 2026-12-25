@@ -1,0 +1,20 @@
+{
+  "name": "mef",
+  "displayName": "MEF ESTG",
+  "version": "1.0.0",
+  "description": "Let Claude see and edit the exercise open in the MEF ESTG page (finite elements: trusses, beams, frames and springs) while you watch.",
+  "author": {
+    "name": "António Coelho",
+    "url": "https://github.com/Antniom"
+  },
+  "homepage": "https://acmef-solver.vercel.app",
+  "repository": "https://github.com/Antniom/Antonio_Coelho_AI_Stuff",
+  "license": "MIT",
+  "keywords": [
+    "finite-elements",
+    "structures",
+    "engineering",
+    "education",
+    "mcp"
+  ]
+}
