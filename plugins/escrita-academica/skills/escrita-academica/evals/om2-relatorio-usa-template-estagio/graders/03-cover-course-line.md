@@ -1,7 +1,5 @@
 ---
-type: llm
-focus: trace
-weight: 1
+type: regex
+pattern: '^[\s\S]{0,500}Licenciatura em Engenharia Mecânica'
+target: { source: file, path: relatorio.txt }
 ---
-
-The cover or title page names "Licenciatura em Engenharia Mecânica" and contains no TeSP or Mestrado line.

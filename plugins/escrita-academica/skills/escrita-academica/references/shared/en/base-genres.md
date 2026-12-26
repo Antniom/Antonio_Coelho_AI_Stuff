@@ -4,7 +4,21 @@ Six report genres, mirroring `../pt/generos-base.md` one to one (G1 to G6). Each
 
 The genres describe tendencies **of the type of report**, not of authors: they must not contain names of students, lecturers, companies or titles of real works.
 
-Index: G1 Institutional · G2 Technical note · G3 Project with calculation · G4 Calculation and simulation · G5 Automation laboratory · G6 Catalogue-based sizing · Quick comparison
+## Contents
+
+Each genre runs from its `## G<n>` heading to the next `## `. To read only one (here, G1):
+
+```bash
+awk '/^## /{p=/^## G1 /} p' references/shared/en/base-genres.md
+```
+
+- G1 Institutional
+- G2 Technical note
+- G3 Project with calculation
+- G4 Calculation and simulation
+- G5 Automation laboratory
+- G6 Catalogue-based sizing
+- Quick comparison
 
 ---
 

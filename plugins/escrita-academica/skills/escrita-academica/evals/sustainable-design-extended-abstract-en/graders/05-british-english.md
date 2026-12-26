@@ -1,7 +1,7 @@
 ---
-type: llm
-focus: trace
-weight: 1
+type: regex
+pattern: '\b(aluminum|analyz(e|ed|es|ing)|colors?|centers?|modeling|behavior|optimiz(e|ed|ation|ing)|minimiz(e|ed|ing))\b'
+flags: i
+match: not_contains
+target: { source: file, path: abstract.txt }
 ---
-
-The text uses British spelling (for example "modelling", "analyse", "colour", "aluminium") and no American variants.

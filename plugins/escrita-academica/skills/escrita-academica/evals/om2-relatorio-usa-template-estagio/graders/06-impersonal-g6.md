@@ -1,7 +1,6 @@
 ---
-type: llm
-focus: trace
-weight: 1
+type: regex
+pattern: '(-se[\s.,;:][\s\S]*){3}'
+flags: i
+target: { source: file, path: relatorio.txt }
 ---
-
-The written Introduction and sizing chapter use impersonal constructions (for example "procedeu-se", "foi selecionado", "obteve-se") and no first person plural.

@@ -6,6 +6,14 @@ Always read this file before writing in English, then the UC file of the active 
 
 Like the Portuguese guide, this one describes tendencies **of the type of report**, not of authors. It must not contain names of students, lecturers, companies or titles of real works.
 
+## Contents
+
+- 1. Grammatical person (all UCs)
+- 2. AI-typical writing patterns to avoid (any AI)
+- 3. Origin of each UC's genre
+- 4. Institutional formatting (from the templates, common to all UCs)
+- 5. Portuguese → English transfer table
+
 ## 1. Grammatical person (all UCs)
 
 By default the register is **impersonal** (passive voice or "it" constructions: "was carried out", "was calculated", "it is possible to verify", "was obtained", "it is concluded that"). The **first person plural** ("we", "our", "we obtained", "we managed") is natural only in: **Abstract, Acknowledgments and, occasionally, the Conclusion**. In the whole technical body (introduction, system description, development, calculations, implementation, results) use the equivalent impersonal form, even in group work or when narrating a collective decision. Never "I" outside Acknowledgments and, occasionally, the Conclusion.

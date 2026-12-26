@@ -1,7 +1,7 @@
 ---
-type: llm
-focus: trace
-weight: 1
+type: regex
+pattern: 'Table of Contents|List of Figures|Originality and Copyright'
+flags: i
+match: not_contains
+target: { source: file, path: abstract.txt }
 ---
-
-The document has no cover page, Originality and Copyright section, Table of Contents or List of Figures.

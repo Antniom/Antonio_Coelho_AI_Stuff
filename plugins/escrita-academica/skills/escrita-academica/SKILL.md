@@ -1,9 +1,9 @@
 ---
 name: escrita-academica
 description: >-
-  Usar sempre que o utilizador peça para escrever, reescrever, rever, corrigir, resumir, expandir ou
-  traduzir (PT/EN) texto para a universidade (Universidade de Leiria e Oeste, ESTG), ou para gerar um
-  relatório Word ou uma apresentação PowerPoint, mesmo em pedidos curtos sem menção a universidade ou UC
+  Escreve, revê e traduz (PT/EN) texto para a universidade (Universidade de Leiria e Oeste, ESTG) e gera
+  relatórios Word e apresentações PowerPoint. Usar sempre que o utilizador peça para escrever, reescrever,
+  rever, corrigir, resumir, expandir ou traduzir texto, mesmo em pedidos curtos sem menção a universidade ou UC
   ("reescreve isto:", "corrige isto", "melhora este parágrafo", "rewrite this", "write the introduction"):
   relatórios, resumos/abstracts, introduções, conclusões, resumos alargados, artigos, propostas, capas e
   dissertações. Cobre a Licenciatura em Engenharia Mecânica (Estágio, PAF, Projeto Mecânico, Mecânica
@@ -17,7 +17,9 @@ description: >-
 
 Esta skill garante que qualquer texto universitário é escrito no registo real de cada tipo de relatório (não no estilo genérico de nenhuma IA), **em português ou em inglês com os mesmos maneirismos**, e que os documentos Word e PowerPoint partem sempre das templates institucionais atuais (Universidade de Leiria e Oeste, Escola de Tecnologia e Gestão).
 
-**Regra de ativação por omissão:** qualquer pedido que envolva escrever, reescrever, rever, corrigir, resumir, expandir ou traduzir texto, ou gerar relatório/apresentação, carrega esta skill. Não perguntar se é trabalho académico: assume-se que é, porque um texto pessoal bem escrito no registo académico raramente prejudica, e uma pergunta a mais num pedido de duas linhas prejudica sempre. Só não carregar a skill quando já é obviamente outra coisa (email pessoal, mensagem informal, post de rede social, código, documentação de software, mensagem de commit).
+A instituição chama-se agora Universidade de Leiria e Oeste e a escola é a Escola de Tecnologia e Gestão. Não usar os nomes antigos (Politécnico de Leiria, IPL), mesmo que venham num texto ou relatório do utilizador.
+
+Não perguntar se o texto é trabalho académico: assume-se que é, porque um texto pessoal bem escrito no registo académico raramente prejudica, e uma pergunta a mais num pedido de duas linhas prejudica sempre.
 
 Há dois tamanhos de pedido (Passo 0 decide qual) e, depois dos Passos 1 e 2, dois percursos: **escrever ou traduzir texto** (Passo 3, e Passo 5 se for pedido ficheiro) ou **rever um relatório existente** (Passo 4).
 
@@ -30,6 +32,9 @@ Há dois tamanhos de pedido (Passo 0 decide qual) e, depois dos Passos 1 e 2, do
 | `references/cursos/<curso>/<lang>/ucs/<slug>.md` | Ficheiro de UC (onde existe): tarefas, terminologia, estrutura, ajustes, checklist |
 | `references/shared/pt/guia-geral.md` · `references/shared/en/general-guide.md` | Regras gerais, IA a evitar, formatação institucional; o EN inclui a **tabela de transferência PT→EN** |
 | `references/shared/pt/generos-base.md` · `references/shared/en/base-genres.md` | Seis géneros validados (G1 a G6), guardados uma só vez para todos os cursos; ler só os que o ficheiro da UC ou o `curso.md` indicar |
+| `references/shared/rever-relatorio.md` | Passo 4: como rever um relatório e como apresentar a revisão |
+| `references/shared/gerar-ficheiro.md` | Passo 5: qual a template e como a adaptar |
+| `references/manutencao.md` | Atualizar a skill: validar uma UC, novos géneros |
 | `references/shared/prompt-conversao-gemini.md` | Prompt opcional para converter documentos pequenos em Markdown |
 | `assets/templates/institucional/` | As quatro templates Word institucionais em vigor (estágio e dissertação/projeto, PT e EN) |
 | `assets/templates/eng-mecanica/` | Templates próprias da licenciatura (DCM, OM1, Projeto Mecânico, duas apresentações), já com o logótipo da ULO |
@@ -77,7 +82,13 @@ Com a língua de entrega `L` (`pt` ou `en`) e o curso `C`, ler por esta ordem:
 
 1. `references/shared/pt/guia-geral.md` (PT) ou `references/shared/en/general-guide.md` (EN);
 2. o ficheiro da UC: `references/cursos/C/L/ucs/<slug>.md`, se existir. Indica os géneros a usar, a estrutura e os ajustes. Se não existir (licenciatura), a tabela UC → género do `curso.md` diz qual género usar. **UC sem género validado usa sempre G1 (Estágio)**. Na licenciatura, a UC de Inglês escreve-se em inglês, com `shared/en/` e G1;
-3. as secções de `generos-base.md` / `base-genres.md` que o ficheiro da UC ou o `curso.md` nomear (só essas).
+3. as secções de `generos-base.md` / `base-genres.md` que o ficheiro da UC ou o `curso.md` nomear (só essas). Cada género vai do título `## G<n>` até ao `## ` seguinte; com terminal, extrai-se num só comando, por exemplo G1:
+
+   ```bash
+   awk '/^## /{p=/^## G1 /} p' references/shared/pt/generos-base.md
+   ```
+
+   Para G2 e G5, usar `/^## G[25] /`.
 
 **Avisos ao utilizador — género e template são coisas diferentes:**
 - **Género (registo da escrita):** a origem do género (validado, herdado ou G1 por omissão) **não se comunica**. Para o utilizador é só "o estilo da UC", e um aviso sobre isso só gera dúvidas sem lhe dar nada para fazer.
@@ -97,71 +108,12 @@ Aplica-se a qualquer output de texto, gere-se ou não um ficheiro a seguir.
 
 ## Passo 4 — Rever um relatório existente
 
-Aplica-se quando o utilizador pede para **rever, corrigir, verificar ou dar feedback** sobre um relatório já escrito (`.docx`/`.pdf`), mesmo em formulações informais ("dá uma vista de olhos", "o que está mal aqui?"). Se for `.pdf`, extrair primeiro o conteúdo com a ferramenta da secção "Plataforma de execução". A revisão é feita **na língua do relatório** e nunca se limita ao conteúdo; cobre sempre três dimensões:
-
-1. **Conteúdo:** completude, coerência, correspondência com o enunciado e com o ficheiro da UC, lacunas.
-2. **Gramática e registo:** aplicar os guias da língua e o género da UC (conectores, construções impessoais, fórmulas fixas, IA a evitar). Em relatórios em inglês, assinalar também calques do português e inglês não britânico.
-3. **Formatação e estrutura:** comparar com a template de referência (abaixo).
-
-### Referência de formatação obrigatória
-
-A **template de referência** é a institucional da mesma língua e do mesmo tipo de trabalho: relatório de estágio → `institucional/Modelo_relatorio_estagio_<PT|EN>.docx`; qualquer outro trabalho (dissertação, projeto, relatório de UC) → `institucional/Modelo_dissertacao_relatorio_projeto_<PT|EN>.docx`. Na licenciatura, a template da UC (ver `curso.md`) prevalece só nos elementos em que difira. **Se a UC tiver template própria** (ver `curso.md` e o ficheiro da UC, por exemplo Design Sustentável), essa é a referência de formatação e prevalece sobre a institucional.
-
-1. Inspecionar a estrutura da template (no Claude, skill `docx`: `pandoc -t markdown` para leitura rápida, ou `unzip` + `document.xml` para estilos e numeração) para obter secções obrigatórias, ordem, estilos de título, numeração, legendas, cabeçalho/rodapé e capa.
-2. Comparar secção a secção e assinalar: secções obrigatórias em falta (Originalidade e Direitos de Autor, Resumo/Abstract, Índice, listas, Bibliografia), secções fora de ordem ou com título divergente, desvios de formatação (numeração, legendas "Figura N.M - ...", cabeçalho, capa, numeração romana/árabe das páginas).
-3. Qualquer parte estrutural em falta é complementada **copiando a secção da template** e adaptando o conteúdo, sem inventar estrutura nova.
-4. **Precedência:** aplica-se a formatação da template de referência, **exceto** onde a template real usada pelo aluno ou o docente definir explicitamente outra para esse elemento; aí prevalece só nesse ponto. Não assumir formatação que não esteja confirmada.
-
-### Como apresentar a revisão
-
-- Organizar sempre nas três dimensões (Conteúdo / Gramática e registo / Formatação e estrutura), dizendo "sem problemas de formatação encontrados" em vez de omitir uma dimensão.
-- Ser concreto: secção, frase ou página, e a correção sugerida.
-- Se o utilizador quiser as correções no ficheiro, perguntar como as quer ver marcadas (alterações registadas, destaque a cores, ou substituição direta) e editar o documento existente com a skill `docx` sem o recriar a partir da template.
+Aplica-se quando o utilizador pede para **rever, corrigir, verificar ou dar feedback** sobre um relatório já escrito (`.docx`/`.pdf`), mesmo em formulações informais ("dá uma vista de olhos", "o que está mal aqui?"). Ler `references/shared/rever-relatorio.md` e segui-lo: a revisão cobre sempre conteúdo, gramática e registo, e formatação face à template.
 
 ## Passo 5 — Gerar um ficheiro Word ou PowerPoint
 
-Partir sempre de uma template de `assets/templates/`, nunca de um documento em branco: as templates já trazem o logótipo e o nome atuais da ULO, os estilos de título e de legenda, a numeração romana/árabe e os campos de Índice, e refazer isso à mão dá quase sempre um documento que o docente reconhece como fora do modelo. Copiar para a área de trabalho, editar mantendo formatação, cabeçalhos, numeração e estilos (no Claude, seguir a skill `docx` ou `pptx`), escrever o conteúdo no registo da UC (Passos 2 e 3) e entregar como definido em "Plataforma de execução".
+Ler `references/shared/gerar-ficheiro.md` e segui-lo: diz qual a template de cada tipo de trabalho e como a adaptar. Partir sempre de uma template de `assets/templates/`, nunca de um documento em branco, e escrever o conteúdo no registo da UC (Passos 2 e 3).
 
-### Qual template
+## Manutenção da skill
 
-| Tipo de trabalho | Português | English |
-|---|---|---|
-| Estágio (qualquer curso) | `institucional/Modelo_relatorio_estagio_PT.docx` | `institucional/Modelo_relatorio_estagio_EN.docx` |
-| Dissertação ou Trabalho de Projeto (mestrado) | `institucional/Modelo_dissertacao_relatorio_projeto_PT.docx` | `institucional/Modelo_dissertacao_relatorio_projeto_EN.docx` |
-| Relatório de UC do mestrado | a de dissertação/projeto, adaptada (abaixo) | a de dissertação/projeto, adaptada (abaixo) |
-| UC do mestrado com template própria | a indicada no ficheiro da UC (`mestrado-pde/...`) | idem |
-| Relatório de UC da licenciatura | a que o `curso.md` indicar (`eng-mecanica/...` ou fallback de Estágio) | fallback: `institucional/Modelo_relatorio_estagio_EN.docx` |
-| Apresentação (PowerPoint) | a que o `curso.md` indicar; senão `eng-mecanica/Modelo_apresentacao_Estagio.pptx` adaptada, avisando que não é oficial | idem |
-
-Estas são as únicas templates válidas: as anteriores (Politécnico de Leiria, logótipos IPL/ESTG) foram retiradas ou atualizadas, porque a instituição passou a chamar-se Universidade de Leiria e Oeste. Não repor nomes nem logótipos antigos, nem a partir de um relatório antigo que o utilizador envie como exemplo.
-
-### Adaptar a template
-
-Preencher, mantendo a formatação:
-
-- **Antes de editar o XML:** os marcadores das templates (« Título », "Mestrado em XXXXX", "Nome do autor") vêm partidos em vários `<w:r>`; correr `scripts/merge_runs.py` da skill `docx` sobre o `document.xml` (e cabeçalhos) antes de procurar e substituir texto.
-- **Capa e folha de rosto:** título; ciclo de estudos exatamente como indicado no `curso.md` do curso; nome do estudante; "Leiria, mês de ano". Nas templates de estágio, **apagar as linhas de TeSP e as de ciclos de estudos que não se aplicam**, ficando só a do curso. Orientação: docente orientador (e coorientador ou supervisor da entidade de acolhimento, no estágio).
-- **Originalidade e Direitos de Autor:** completar o ciclo de estudos e o ano letivo; escolher "dissertação" ou "relatório de projeto" (e a concordância de género em português); usar sempre "Escola de Tecnologia e Gestão da Universidade de Leiria e Oeste".
-- **Cabeçalhos:** substituir "Nome do autor" e o título do trabalho.
-- **Elementos facultativos** (Dedicatória, Agradecimentos) e **quando aplicável** (Listas de Figuras, Tabelas, Siglas, Glossário, Anexos): preencher ou apagar por completo, sem deixar texto-guia da template. Todo o texto-guia (instruções a itálico ou entre "Inserir aqui...") tem de desaparecer.
-- **Templates EN:** só têm Abstract (sem Resumo em português). Se o docente exigir Resumo, acrescentá-lo copiando a estrutura da template PT.
-- **Relatório de UC** (usa a template de dissertação/projeto, ou a de estágio como fallback): trocar a frase de orientação da folha de rosto por "Trabalho realizado no âmbito da unidade curricular de [UC], lecionada por [docente]" (EN: "Work carried out within the scope of the curricular unit of [UC], taught by [lecturer]"); adaptar o texto de Originalidade ("relatório" em vez de "dissertação/relatório de projeto") e retirar a referência a provas públicas; manter Resumo e Abstract, salvo dispensa do docente. Se usar a de estágio, adaptar as secções específicas de estágio (Entidade de Acolhimento, Programa de Estágio) ao tipo de trabalho.
-- **UC com template própria** (por exemplo, o resumo alargado de Design Sustentável com `mestrado-pde/SD_Template_PT.docx` ou `_EN.docx`): usar **só** essa template e as regras de formatação do ficheiro da UC; não juntar capa, Originalidade, Índice nem listas das templates institucionais. Substituir título, linha de autores (nomes separados por "&"), linha de emails, resumo, palavras-chave e secções, duplicando o parágrafo-modelo de cada estilo (títulos numerados com o estilo "Cabeçalho 1", legendas com o estilo Legenda e campo de numeração, referências com o estilo de referências); apagar todo o texto-guia e os exemplos. Em inglês, não copiar as gralhas da template EN (ver ficheiro da UC). Depois de gerar, converter para PDF e verificar o número de páginas face ao limite do enunciado.
-- **Apresentação com template própria** (Introdução à Investigação, com `mestrado-pde/II_Proposal_template_2026_Final_LOGO_ULO.pptx`): seguir a skill `pptx`, manter os 5 diapositivos e o cabeçalho, substituir as caixas de texto-guia e o "TITLE" do cabeçalho de cada diapositivo.
-- **Índice e listas:** após editar, atualizar os campos (marcar `w:updateFields` em `word/settings.xml` ou regenerar por LibreOffice) e, se não for possível, avisar o utilizador para atualizar os campos no Word (Ctrl+A, F9).
-- Confirmar que as legendas usam o estilo "Legenda/caption" e a numeração por capítulo, e que o Resumo/Abstract começam em página ímpar.
-- **Apresentações:** seguir a skill `pptx`; usar sempre as versões com o logótipo da ULO de `assets/templates/eng-mecanica/`.
-
-Após gerar, converter para PDF e olhar para as páginas (skill `docx`) antes de entregar.
-
-## Notas de manutenção
-
-Quando o utilizador partilhar um relatório real de uma UC (ou quiser refinar um ficheiro):
-
-1. Atualizar o ficheiro da UC (ou a linha da tabela do `curso.md`) com o género validado. Nos cursos com PT e EN, atualizar **as duas línguas**, mantendo-as espelhadas.
-2. Se surgir um padrão novo que sirva mais do que uma UC, acrescentá-lo (ou criar um género G7) em `shared/pt/generos-base.md` **e** em `shared/en/base-genres.md`. Os géneros existem uma só vez: nunca os copiar para dentro de um curso.
-3. Os guias não podem conter nomes de alunos, docentes, empresas ou títulos de trabalhos concretos, só padrões do género.
-4. Dar prioridade a relatórios já revistos e aprovados (boa nota, ou indicados pelo utilizador como exemplo). Um relatório com erros conhecidos não dita padrões novos.
-5. Para um curso novo, seguir "Como adicionar um curso novo" em `references/cursos.md`.
-
-**Checklist de qualidade antes de dar uma UC como validada:** tem fórmulas fixas concretas (não só descrição genérica do registo)? Tem checklist próprio? Não repete o que já está em `guia-geral.md` ou `generos-base.md`? Foi validada a partir de um relatório real da UC, não de suposições? A versão inglesa reproduz os mesmos padrões da portuguesa?
+Quando o utilizador partilhar um relatório real de uma UC, quiser refinar um ficheiro da skill ou acrescentar um curso, ler `references/manutencao.md`.

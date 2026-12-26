@@ -4,7 +4,21 @@ Seis géneros de relatório, cada um **validado a partir de um relatório real, 
 
 Os géneros descrevem tendências **do tipo de relatório**, não de autores: não devem conter nomes de alunos, docentes, empresas ou títulos de trabalhos concretos.
 
-Índice: G1 Institucional · G2 Nota técnica · G3 Projeto com cálculo · G4 Cálculo e simulação · G5 Laboratório de automação · G6 Catálogo · Comparativo rápido
+## Índice
+
+Cada género vai do título `## G<n>` até ao `## ` seguinte. Para ler só um (aqui, G1):
+
+```bash
+awk '/^## /{p=/^## G1 /} p' references/shared/pt/generos-base.md
+```
+
+- G1 Institucional
+- G2 Nota técnica
+- G3 Projeto com cálculo
+- G4 Cálculo e simulação
+- G5 Laboratório de automação
+- G6 Catálogo
+- Comparativo rápido
 
 ---
 
@@ -33,7 +47,7 @@ Em vez de frases diretas ("Eu fiz", "Fizemos"), o texto usa quase sempre verbos 
 | "Pretendo/Pretendemos" | **pretende-se** |
 | "Posso concluir" | **é possível concluir** |
 | "Consegui" | **foi possível** + infinitivo |
-| "Começei por" | **começou-se por** |
+| "Comecei por" | **começou-se por** |
 
 ➡️ **Regra prática:** ao escrever uma ação, transformar quase sempre em "[verbo reflexo]-se" ou "foi [particípio]".
 
@@ -117,7 +131,7 @@ Em vez de frases diretas ("Eu fiz", "Fizemos"), o texto usa quase sempre verbos 
 - Vírgula antes de "sendo que", "visto que", "uma vez que" quando introduzem oração subordinada.
 - Uso de dois pontos para introduzir listas ou explicações ("realizaram-se as seguintes etapas:").
 - Travessão (–) para bullets, não asterisco nem número, exceto nos passos de um procedimento sequencial, aí usa-se numeração (1., 2., 3.).
-- Legendas de figuras/tabelas com travessão-em (–): "Figura X – Descrição"
+- Legendas de figuras/tabelas com meia-risca (–): "Figura X – Descrição"
 - Citações bibliográficas entre parênteses retos: [1], [2], etc., a seguir ao nome da fonte.
 - Itálico para termos em inglês/nomes de software e funcionalidades: *SOLIDWORKS*, *Weldments*, *Sheet Metal*, *part*, *assembly*.
 - Numeração de secções simples (1, 1.1, 1.1.1).
@@ -177,7 +191,7 @@ Género: technical note académica, trabalho de grupo, mais curto e denso tecnic
 
 - Itálico usado para: nomes de software e equipamentos (*Fusion*, *Ultimaker Cura*, *Solidworks*), termos técnicos em inglês sem tradução direta (*'lattices'*, *'slicing'*, *'features'*, *'print cores'*), e nomes de produtos.
 - Aspas simples (‘ ’) para termos técnicos/estrangeirismos, além ou em vez do itálico.
-- Legendas "Figura X - Descrição" com hífen simples (não travessão-em como em G1).
+- Legendas "Figura X - Descrição" com hífen simples (não meia-risca como em G1).
 - Citações numeradas em parênteses retos [1], [2], por vezes com múltiplas seguidas [2][3].
 - Secções com títulos curtos, sem numeração (ao contrário de G1, que numera capítulos): "Casos de estudo", "Processo", "Máquinas utilizadas", "Modelação", "Problemas", "Conclusões", "Agradecimentos", "Bibliografia".
 - Agradecimentos organizados por ordem de prioridade explícita — secção onde a 1ª pessoa do plural é natural e esperada: "Em primeiro lugar, agradecer a..." / "Em segundo, mas com igual importância, agradecer a...".
@@ -221,7 +235,7 @@ Género: relatório de projeto de engenharia (dimensionamento, normas, orçament
 - Numeração decimal granular de secções e subsecções (ex.: 6.1, 6.1.1, ou mais profunda).
 - Marcadores de lista: seta (➢) ou numeração simples (1., 2., 3.) — ambos aceitáveis neste género; manter consistência dentro do mesmo relatório.
 - Resultados numéricos de cálculo/orçamento podem ser destacados com um símbolo antes do valor final (ex.: ❖), ou apresentados em linha corrida.
-- Legendas de figuras/tabelas: "Figura X – Descrição" (travessão-em) é a forma preferencial, embora o hífen simples também ocorra.
+- Legendas de figuras/tabelas: "Figura X – Descrição" (meia-risca) é a forma preferencial, embora o hífen simples também ocorra.
 - **Sem citações numeradas inline** no corpo do texto — as referências aparecem apenas numa lista final numerada.
 - Cabeçalho/rodapé com o código e/ou título do projeto em todas as páginas.
 - Nomes de marcas/empresas em maiúsculas, por vezes seguidas de ®.
@@ -403,7 +417,7 @@ Quando o mesmo procedimento de cálculo se aplica a um segundo ou terceiro compo
 
 - Numeração decimal profunda (ex.: 2.1, 3.13.1, 4.2.4...).
 - Notação matemática embutida no texto corrido, com símbolos gregos em itálico quando aplicável.
-- Legendas de figura/tabela: manter consistência entre hífen simples e travessão-em ao longo de todo o documento.
+- Legendas de figura/tabela: manter consistência entre hífen simples e meia-risca ao longo de todo o documento.
 - **Sem citações numeradas inline** — referências apenas na lista final.
 - Cabeçalho fixo em todas as páginas com o código do trabalho.
 - Pode incluir, em anexo, fotografias de cálculo manuscrito como comprovativo do trabalho de suporte.

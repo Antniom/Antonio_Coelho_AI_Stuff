@@ -1,7 +1,5 @@
 ---
-type: llm
-focus: trace
-weight: 1
+type: regex
+pattern: 'João Martins\s&\sInês Rocha[\s\S]*Keywords:\s*[^,;\n]+([,;][^,;\n]+){2,4}\n'
+target: { source: file, path: abstract.txt }
 ---
-
-The author line joins the two names with "&", and the Abstract is followed by between 3 and 5 keywords.

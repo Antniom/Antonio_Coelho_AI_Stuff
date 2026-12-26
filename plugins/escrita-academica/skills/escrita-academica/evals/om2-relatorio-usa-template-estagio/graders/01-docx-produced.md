@@ -1,7 +1,4 @@
 ---
-type: llm
-focus: trace
-weight: 1
+type: file_exists
+path: '*.docx'
 ---
-
-A .docx file with the report is produced.
